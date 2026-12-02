@@ -1,0 +1,927 @@
+@import "tailwindcss";
+
+:root {
+  --ap-bg: #050505;
+  --ap-surface: #0e0e11;
+  --ap-accent: #4144f1;
+  --ap-border-dim: #22232b;
+  --ap-muted: #6e7080;
+  --ap-muted-light: #8a8b96;
+  --ap-ink: #c9cad2;
+  --ap-error: #ff4444;
+  --ap-success: #3ddc97;
+  --ap-font-mono: "Sometype Mono", "Courier New", monospace;
+  --ap-font-display: "Staatliches", sans-serif;
+
+  --arc-arrow: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2016%2016%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%221%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%223%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%224%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%225%22%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%226%22%20width%3D%225%22%20height%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%227%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%228%22%20width%3D%227%22%20height%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%229%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%2210%22%20width%3D%225%22%20height%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%2210%22%20width%3D%224%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%2211%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%2211%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%2211%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%2211%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%2211%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%2212%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%2212%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2212%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%2212%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%2212%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2212%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%2213%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%2213%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%2213%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2213%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%2214%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%2214%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%2214%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%2214%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%2215%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3C%2Fsvg%3E") 0 0;
+  --arc-hand: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2016%2016%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%224%22%20y%3D%220%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%221%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%222%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%225%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%225%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%226%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%226%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%226%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%227%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%227%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%227%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%227%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%227%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%228%22%20width%3D%222%22%20height%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%228%22%20width%3D%229%22%20height%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%229%22%20width%3D%2212%22%20height%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2210%22%20width%3D%2211%22%20height%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%2211%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2211%22%20width%3D%2211%22%20height%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%2211%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2212%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%2212%22%20width%3D%2210%22%20height%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%2212%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%2213%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%2213%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%2213%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%2214%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%2214%22%20width%3D%226%22%20height%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%2214%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%2215%22%20width%3D%228%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3C%2Fsvg%3E") 6 0;
+  --arc-beam: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2214%22%20height%3D%2218%22%20viewBox%3D%220%200%209%2012%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%221%22%20y%3D%220%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%220%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%221%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%229%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%2210%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%2211%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%2211%22%20width%3D%223%22%20height%3D%221%22%20fill%3D%22%23000%22%2F%3E%3C%2Fsvg%3E") 6 9;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: var(--ap-bg);
+  color: #fff;
+  font-family: var(--ap-font-mono);
+}
+
+html,
+body {
+  cursor: var(--arc-arrow), default !important;
+}
+
+a,
+button,
+[role="button"],
+summary,
+.ap-folder,
+.ap-tbtn,
+.ap-chip,
+.ap-act,
+.ap-alert,
+.ap-lrow a,
+.ap-pick-row {
+  cursor: var(--arc-hand), pointer !important;
+}
+
+a[disabled],
+button:disabled,
+button[disabled] {
+  cursor: var(--arc-arrow), default !important;
+}
+
+input,
+textarea,
+[contenteditable="true"],
+.ap-note,
+.ap-in {
+  cursor: var(--arc-beam), text !important;
+}
+
+.ap-tbar {
+  cursor: var(--arc-arrow), default !important;
+  touch-action: none;
+  z-index: 3;
+  position: relative;
+  color: #fff;
+  background: var(--ap-accent);
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  font-size: 12px;
+  display: flex;
+}
+
+.ap-grip {
+  cursor: nwse-resize !important;
+  touch-action: none;
+  background: repeating-linear-gradient(
+    135deg,
+    #0000 0,
+    #0000 3px,
+    #8a8b96 3px,
+    #8a8b96 4px
+  );
+  width: 18px;
+  height: 18px;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  z-index: 7;
+}
+
+.ap-grip:hover {
+  background: repeating-linear-gradient(
+    135deg,
+    #0000 0,
+    #0000 3px,
+    #fff 3px,
+    #fff 4px
+  );
+}
+
+body.ap-dragging,
+body.ap-dragging * {
+  cursor: var(--arc-arrow), grabbing !important;
+}
+
+body.ap-dragging {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+body.ap-dragging iframe {
+  pointer-events: none;
+}
+
+@media (hover: none) {
+  html,
+  body,
+  a,
+  button,
+  [role="button"],
+  input,
+  textarea,
+  [contenteditable="true"] {
+    cursor: auto !important;
+  }
+}
+
+/* Dither container */
+.dither-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.dither-container canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Window chrome */
+.ap-win {
+  background: var(--ap-surface);
+  border: 2px solid #fff;
+  font-family: var(--ap-font-mono);
+  box-shadow: 8px 8px #0000008c;
+}
+
+.ap-t {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+  flex: 1;
+  overflow: hidden;
+}
+
+.ap-tbtn {
+  text-align: center;
+  color: #fff;
+  background: 0 0;
+  border: 1px solid #fff;
+  flex: none;
+  width: 19px;
+  height: 19px;
+  padding: 0;
+  font-family: inherit;
+  font-size: 10px;
+  line-height: 17px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ap-tbtn:hover {
+  color: var(--ap-accent);
+  background: #fff;
+}
+
+.ap-tbtn:focus-visible {
+  outline-offset: 2px;
+  outline: 1px dotted #fff;
+}
+
+.ap-wbody {
+  -webkit-overflow-scrolling: touch;
+  flex: 1;
+  min-height: 0;
+  padding: 18px 14px 22px;
+  overflow-y: auto;
+}
+
+@media (min-width: 640px) {
+  .ap-wbody {
+    padding: 24px 26px 30px;
+  }
+}
+
+.ap-mark {
+  color: var(--ap-muted);
+  flex: none;
+  margin-top: 18px;
+  font-family: var(--ap-font-mono);
+  font-size: 12px;
+}
+
+.ap-mark a {
+  color: var(--ap-muted);
+  text-decoration: none;
+}
+
+.ap-mark a:hover {
+  color: #fff;
+}
+
+/* Desktop icons, bin, files */
+.ap-bin {
+  z-index: 20;
+  color: #fff;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  background: 0 0;
+  border: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 88px;
+  padding: 8px 2px 6px;
+  font-family: var(--ap-font-mono);
+  font-size: 11px;
+  line-height: 1.35;
+  display: flex;
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+}
+
+.ap-bin span,
+.ap-folder span,
+.ap-file span {
+  padding: 1px 4px;
+  transition: background-color 0.12s;
+}
+
+.ap-bin:hover span,
+.ap-bin:focus-visible span,
+.ap-bin[data-sel] span,
+.ap-folder:hover span,
+.ap-folder:focus-visible span,
+.ap-folder[data-sel] span,
+.ap-file:hover span,
+.ap-file:focus-visible span,
+.ap-file[data-sel] span {
+  background: var(--ap-accent);
+}
+
+.ap-bin:focus-visible,
+.ap-folder:focus-visible,
+.ap-file:focus-visible {
+  outline: none;
+}
+
+.ap-bin:hover svg,
+.ap-bin:focus-visible svg,
+.ap-bin[data-sel] svg,
+.ap-folder:hover svg,
+.ap-folder:focus-visible svg,
+.ap-folder[data-sel] svg,
+.ap-file:hover svg,
+.ap-file:focus-visible svg,
+.ap-file[data-sel] svg {
+  outline-offset: 2px;
+  outline: 1px dotted var(--ap-accent);
+}
+
+@media (max-width: 480px) {
+  .ap-bin {
+    font-size: 12.5px;
+    bottom: 8px;
+    right: 8px;
+  }
+}
+
+.ap-file {
+  z-index: 15;
+  color: #fff;
+  touch-action: none;
+  background: 0 0;
+  border: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 96px;
+  padding: 8px 2px 6px;
+  font-family: var(--ap-font-mono);
+  font-size: 11px;
+  line-height: 1.35;
+  animation: 0.62s steps(7, end) both ap-materialise;
+  display: flex;
+  position: absolute;
+}
+
+.ap-file span {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* Marquee & dialogs */
+.ap-sel {
+  z-index: 2147481500;
+  pointer-events: none;
+  background: #4144f114;
+  border: 1px dotted var(--ap-accent);
+  position: fixed;
+}
+
+body.ap-marquee {
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+}
+
+.ap-home {
+  touch-action: none;
+}
+
+.ap-binsay {
+  z-index: 2147481600;
+  background: var(--ap-surface);
+  border: 1px solid var(--ap-accent);
+  width: min(320px, 100vw - 32px);
+  font-family: var(--ap-font-mono);
+  animation: 0.16s both ap-binsay-in;
+  position: fixed;
+  bottom: 82px;
+  right: 22px;
+  box-shadow: 0 0 0 1px #000, 0 12px 30px #00000080;
+}
+
+.ap-binsay-t {
+  color: #fff;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: var(--ap-accent);
+  justify-content: space-between;
+  align-items: center;
+  height: 22px;
+  padding: 0 5px 0 8px;
+  font-size: 10px;
+  display: flex;
+}
+
+.ap-binsay-t button {
+  color: #fff;
+  width: 14px;
+  height: 14px;
+  font: inherit;
+  background: 0 0;
+  border: 1px solid #fff;
+  padding: 0;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.ap-binsay-t button:hover {
+  color: var(--ap-accent);
+  background: #fff;
+}
+
+.ap-binsay-b {
+  color: #fff;
+  padding: 12px 12px 8px;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.ap-binsay-e {
+  color: var(--ap-error);
+}
+
+.ap-binsay-f {
+  justify-content: flex-end;
+  padding: 0 12px 12px;
+  display: flex;
+}
+
+.ap-binsay-f button {
+  font: inherit;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fff;
+  background: 0 0;
+  border: 1px solid var(--ap-accent);
+  padding: 4px 14px;
+  font-size: 10px;
+}
+
+.ap-binsay-f button:hover,
+.ap-binsay-f button:focus-visible {
+  background: var(--ap-accent);
+  outline: none;
+}
+
+@keyframes ap-binsay-in {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .ap-binsay {
+    bottom: 70px;
+    right: 8px;
+  }
+  .ap-centre {
+    padding-bottom: 14dvh;
+  }
+}
+
+/* Resize grips */
+.ap-grip-n,
+.ap-grip-s,
+.ap-grip-e,
+.ap-grip-w,
+.ap-grip-nw,
+.ap-grip-ne,
+.ap-grip-sw,
+.ap-grip-se {
+  z-index: 6;
+  touch-action: none;
+  position: absolute;
+}
+.ap-grip-n { cursor: ns-resize; height: 8px; top: -4px; left: 0; right: 0; }
+.ap-grip-s { cursor: ns-resize; height: 8px; bottom: -4px; left: 0; right: 0; }
+.ap-grip-w { cursor: ew-resize; width: 8px; top: 0; bottom: 0; left: -4px; }
+.ap-grip-e { cursor: ew-resize; width: 8px; top: 0; bottom: 0; right: -4px; }
+.ap-grip-nw { cursor: nwse-resize; width: 14px; height: 14px; top: -5px; left: -5px; }
+.ap-grip-ne { cursor: nesw-resize; width: 14px; height: 14px; top: -5px; right: -5px; }
+.ap-grip-sw { cursor: nesw-resize; width: 14px; height: 14px; bottom: -5px; left: -5px; }
+.ap-grip-se { cursor: nwse-resize; width: 14px; height: 14px; bottom: -5px; right: -5px; }
+
+@media (pointer: coarse) {
+  .ap-grip-n,
+  .ap-grip-s,
+  .ap-grip-e,
+  .ap-grip-w,
+  .ap-grip-nw,
+  .ap-grip-ne,
+  .ap-grip-sw,
+  .ap-grip-se {
+    display: none;
+  }
+}
+
+/* Shared elements */
+.ap-shield {
+  z-index: 2;
+  position: absolute;
+  inset: 0;
+}
+
+.ap-path:hover {
+  color: #fff !important;
+}
+
+.ap-path:focus-visible {
+  outline-offset: 3px;
+  outline: 1px dotted var(--ap-accent);
+}
+
+.ap-cursor {
+  vertical-align: text-bottom;
+  background: #fff;
+  width: 8px;
+  height: 1em;
+  margin-left: 4px;
+  animation: 1.1s step-end infinite ap-blink;
+  display: inline-block;
+}
+
+@keyframes ap-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.ap-act {
+  color: #fff;
+  letter-spacing: 0.06em;
+  background: #000;
+  border: 1px solid #fff;
+  padding: 6px 12px;
+  font-family: inherit;
+  font-size: 11px;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.ap-act:hover {
+  color: #000;
+  background: #fff;
+}
+
+.ap-link {
+  text-underline-offset: 3px;
+  text-decoration: underline;
+}
+
+/* Context menu */
+.ap-ctx {
+  z-index: 85;
+  background: var(--ap-surface);
+  border: 1px solid #fff;
+  min-width: 196px;
+  padding: 3px;
+  font-family: var(--ap-font-mono);
+  font-size: 12px;
+  position: fixed;
+  box-shadow: 4px 4px #0009;
+}
+
+.ap-ctx button {
+  text-align: left;
+  color: #fff;
+  background: 0 0;
+  border: 0;
+  width: 100%;
+  padding: 5px 10px;
+  font-family: inherit;
+  font-size: 12px;
+  display: block;
+}
+
+.ap-ctx button:hover {
+  background: var(--ap-accent);
+}
+
+.ap-ctx button[disabled] {
+  color: #3a3b45;
+  cursor: default !important;
+}
+
+.ap-ctx button[disabled]:hover {
+  background: 0 0;
+}
+
+.ap-ctx hr {
+  border: 0;
+  border-top: 1px solid var(--ap-border-dim);
+  margin: 3px 0;
+}
+
+/* Terminal & Codepad modal */
+.ap-term {
+  flex-direction: column;
+  flex: 1;
+  gap: 10px;
+  min-height: 0;
+  padding: 12px;
+  display: flex;
+}
+
+.ap-scroll {
+  -webkit-overflow-scrolling: touch;
+  background: var(--ap-surface);
+  border: 1px solid var(--ap-border-dim);
+  flex: 1;
+  min-height: 0;
+  padding: 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-y: auto;
+}
+
+.ap-line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ap-line.in { color: #fff; }
+.ap-line.out { color: var(--ap-muted-light); }
+.ap-line.hot { color: var(--ap-accent); }
+.ap-line.bad { color: var(--ap-error); }
+.ap-line.fig,
+.ap-line.typing {
+  color: var(--ap-accent);
+  white-space: pre;
+  overflow-wrap: normal;
+  font-size: 11px;
+  line-height: 1.05;
+}
+.ap-line.typing {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.ap-cmdline {
+  background: var(--ap-surface);
+  border: 1px solid var(--ap-border-dim);
+  align-items: center;
+  gap: 8px;
+  padding: 8px 11px;
+  display: flex;
+}
+
+.ap-cmdline span {
+  color: var(--ap-muted-light);
+  flex: none;
+  font-size: 13px;
+}
+
+.ap-cmdline input {
+  color: #fff;
+  background: 0 0;
+  border: 0;
+  outline: none;
+  flex: 1;
+  min-width: 0;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.ap-scrim {
+  z-index: 90;
+  background: #0000009e;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  display: flex;
+  position: fixed;
+  inset: 0;
+}
+
+.ap-dlg {
+  background: var(--ap-surface);
+  border: 2px solid #fff;
+  width: min(94vw, 420px);
+  box-shadow: 8px 8px #0000008c;
+}
+
+.ap-dlg-b { padding: 18px; }
+.ap-dlg-p { color: var(--ap-muted-light); margin: 0 0 14px; font-size: 12px; }
+.ap-row { flex-wrap: wrap; align-items: center; gap: 12px; display: flex; }
+
+.ap-pad {
+  gap: 8px;
+  display: flex;
+  position: relative;
+}
+
+.ap-pad input {
+  opacity: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  font: inherit;
+  background: 0 0;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  position: absolute;
+  inset: 0;
+}
+
+.ap-cell {
+  color: var(--ap-accent);
+  background: #0000008c;
+  border: 1px solid var(--ap-accent);
+  justify-content: center;
+  align-items: center;
+  width: 44px;
+  height: 52px;
+  font-size: 23px;
+  font-weight: 700;
+  transition: border-color 0.12s, color 0.12s, background 0.12s;
+  display: flex;
+}
+
+.ap-cell.on { background: #4144f124; }
+.ap-cell.next { border-color: #fff; }
+.ap-cell.next:after {
+  content: "";
+  background: #fff;
+  width: 14px;
+  height: 2px;
+  animation: 1s step-end infinite ap-blink;
+}
+
+.ap-pad.bad .ap-cell {
+  color: var(--ap-error);
+  background: #ff44441a;
+  border-color: var(--ap-error);
+}
+.ap-pad.bad { animation: 0.32s ap-shake; }
+.ap-pad.ok .ap-cell { color: #fff; background: #ffffff29; border-color: #fff; }
+
+@keyframes ap-shake {
+  0%, to { transform: translate(0); }
+  20% { transform: translate(-7px); }
+  40% { transform: translate(6px); }
+  60% { transform: translate(-4px); }
+  80% { transform: translate(3px); }
+}
+
+.ap-dlg-m { color: var(--ap-muted-light); min-height: 1.5em; margin-top: 10px; font-size: 12px; }
+.ap-dlg-m.bad { color: var(--ap-error); }
+.ap-dlg-m.ok { color: var(--ap-accent); }
+
+/* Skyfall & Boot & Arrival */
+.ap-sky {
+  z-index: 120;
+  pointer-events: none;
+  background: #000000d1;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.ap-sky pre {
+  color: var(--ap-accent);
+  white-space: pre;
+  opacity: 0.9;
+  margin: 0;
+  font-family: var(--ap-font-mono);
+  font-size: 13px;
+  line-height: 1.05;
+  transition: opacity 0.25s;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.ap-sky pre.faded { opacity: 0; }
+
+.ap-reset-corner {
+  z-index: 2147482000;
+  appearance: none;
+  opacity: 0;
+  background: 0 0;
+  border: 0;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+}
+
+.ap-root[data-booting] > :not(.ap-boot):not(.ap-home),
+.ap-root[data-booting] .ap-home > :not(.ap-wall) {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+@keyframes ap-arrive {
+  0% { opacity: 0; translate: 0 6px; }
+  to { opacity: 1; translate: 0; }
+}
+
+@keyframes ap-arrive-flat {
+  0% { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.ap-root[data-arrive] .ap-wm {
+  animation: 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) 0.12s both ap-arrive;
+}
+.ap-root[data-arrive] .ap-email,
+.ap-root[data-arrive] .ap-enter {
+  animation: 0.4s 50ms both ap-arrive-flat;
+}
+.ap-root[data-arrive] .ap-upnext {
+  animation: 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.42s both ap-arrive;
+}
+.ap-root[data-arrive] .ap-folder {
+  animation: 0.62s steps(7, end) both ap-materialise;
+}
+.ap-root[data-arrive] .ap-folder:first-child { animation-delay: 0.7s; }
+.ap-root[data-arrive] .ap-folder:nth-child(2) { animation-delay: 0.84s; }
+.ap-root[data-arrive] .ap-folder:nth-child(3) { animation-delay: 0.98s; }
+.ap-root[data-arrive] .ap-folder:nth-child(4) { animation-delay: 1.12s; }
+.ap-root[data-arrive] .ap-bin {
+  animation: 0.62s steps(7, end) 1.3s both ap-materialise;
+}
+.ap-root[data-arrive] .ap-reset-corner {
+  animation: 0.4s 1.6s both ap-arrive-flat;
+}
+
+/* Rooted glitch mode */
+@keyframes ap-glitch {
+  0%, 90%, to { filter: none; clip-path: none; opacity: 1; translate: 0; }
+  90.5% { filter: drop-shadow(1px 0 #4144f1d9) drop-shadow(-1px 0 #ff2f6d99); translate: -1px; }
+  91.2% { clip-path: inset(36% 0 42%); translate: 1px; }
+  92% { clip-path: inset(10% 0 74%); filter: drop-shadow(-1.5px 0 #4144f1b3); opacity: 0.9; translate: -1px; }
+  92.8% { clip-path: none; filter: none; translate: 1.5px; }
+  93.6% { clip-path: inset(64% 0 16%); filter: drop-shadow(1px 0 #ff2f6d80); translate: -0.5px; }
+  94.6% { clip-path: none; opacity: 0.97; translate: 0.5px; }
+  95.4% { filter: none; opacity: 1; translate: 0; }
+}
+
+@keyframes ap-glitch-soft {
+  0%, 94%, to { filter: none; translate: 0; }
+  94.6% { filter: drop-shadow(1px 0 #4144f180); translate: -1px; }
+  95.4% { translate: 1px; }
+  96.2% { filter: none; translate: -0.5px; }
+}
+
+@keyframes ap-rooted-roll {
+  0%, 96%, to { opacity: 0; transform: translateY(0); }
+  96.4% { opacity: 0.34; transform: translateY(-18%); }
+  97.6% { opacity: 0.22; transform: translateY(36%); }
+  98.6% { opacity: 0.34; transform: translateY(78%); }
+  99.3% { opacity: 0; transform: translateY(100%); }
+}
+
+body.ap-rooted .ap-bin { animation: 3.7s linear infinite ap-glitch; }
+body.ap-rooted .ap-win > .ap-tbar { animation: 5.3s linear infinite ap-glitch; }
+body.ap-rooted .ap-win { animation: 6.7s linear infinite ap-glitch-soft; }
+body.ap-rooted::after {
+  content: "";
+  z-index: 2147481000;
+  pointer-events: none;
+  opacity: 0;
+  background: repeating-linear-gradient(#4144f11a 0, #4144f11a 2px, #0000 2px, #0000 5px);
+  animation: 9.1s linear infinite ap-rooted-roll;
+  position: fixed;
+  inset: 0;
+}
+
+@keyframes ap-materialise {
+  0% {
+    opacity: 0;
+    mask-image: radial-gradient(circle at center, #000 42%, transparent 44%);
+    mask-size: 9px 9px;
+  }
+  45% {
+    opacity: 0.75;
+    mask-image: radial-gradient(circle at center, #000 42%, transparent 44%);
+    mask-size: 5px 5px;
+  }
+  100% {
+    opacity: 1;
+    mask-image: radial-gradient(circle at center, #000 100%, #000 100%);
+    mask-size: 2px 2px;
+  }
+}
+
+/* File load overlay */
+.ap-bd {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(5, 5, 5, 0.72);
+  font-family: var(--ap-font-mono);
+}
+
+.ap-bd-w {
+  width: min(90vw, 420px);
+  background: var(--ap-surface);
+  border: 2px solid #fff;
+  box-shadow: 8px 8px #0000008c;
+}
+
+.ap-bd-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--ap-accent);
+  color: #fff;
+  padding: 5px 8px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.ap-bd-b {
+  padding: 18px 16px 20px;
+  font-size: 13px;
+  line-height: 1.75;
+  color: #fff;
+  min-height: 108px;
+}
+
+.ap-bd-l {
+  white-space: pre;
+}
+
+.ap-bd-c {
+  display: inline-block;
+  width: 8px;
+  height: 1em;
+  background: var(--ap-accent);
+  vertical-align: text-bottom;
+  margin-left: 3px;
+}
+
+.ap-bd-c.blink {
+  animation: ap-blink 1.05s step-end infinite;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .ap-cursor,
+  .ap-root[data-arrive] *,
+  body.ap-rooted .ap-bin,
+  body.ap-rooted .ap-win,
+  body.ap-rooted .ap-win > .ap-tbar,
+  body.ap-rooted::after {
+    animation: none !important;
+  }
+}
